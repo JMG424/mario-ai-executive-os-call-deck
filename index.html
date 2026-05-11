@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mario — AI Executive Operating System Call Deck</title>
+<style>
+  :root {
+    --bg: #050505;
+    --ink: #f7f7f5;
+    --muted: #a8a8a8;
+    --blue: #4da3ff;
+    --green: #7ee787;
+    --amber: #ffd166;
+    --line: rgba(255,255,255,.14);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #111;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Arial, sans-serif;
+  }
+  .deck {
+    width: 100%;
+  }
+  .slide {
+    width: 16in;
+    height: 9in;
+    margin: 0 auto 26px;
+    padding: .68in .82in;
+    background: radial-gradient(circle at 70% 20%, rgba(77,163,255,.18), transparent 34%), var(--bg);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    page-break-after: always;
+  }
+  .slide.light {
+    background: #f7f7f5;
+    color: #080808;
+  }
+  .slide.light .kicker, .slide.light .note { color: #555; }
+  .light .footer { color: #555; }
+  .light .yes p, .light .no p { color: #222; }
+  .slide.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .7in;
+    align-items: center;
+  }
+  .kicker {
+    position: absolute;
+    top: .55in;
+    left: .82in;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    font-size: 18px;
+  }
+  h1 {
+    margin: 0;
+    font-weight: 760;
+    letter-spacing: -.045em;
+    line-height: 1.0;
+    font-size: 88px;
+    max-width: 12.2in;
+  }
+  h2 {
+    margin: 0;
+    font-weight: 760;
+    letter-spacing: -.04em;
+    line-height: 1.02;
+    font-size: 76px;
+  }
+  .big {
+    font-size: 104px;
+    line-height: .98;
+    letter-spacing: -.05em;
+  }
+  .giant {
+    font-size: 132px;
+    line-height: .96;
+    letter-spacing: -.055em;
+  }
+  .accent { color: var(--blue); }
+  .green { color: var(--green); }
+  .amber { color: var(--amber); }
+  .note {
+    margin-top: .36in;
+    color: var(--muted);
+    font-size: 32px;
+    line-height: 1.18;
+    max-width: 11.6in;
+    letter-spacing: -.025em;
+  }
+  .talk {
+    margin-top: .35in;
+    border-left: 8px solid var(--blue);
+    padding-left: .32in;
+    color: #d7d7d7;
+    font-size: 34px;
+    line-height: 1.22;
+    max-width: 12.4in;
+  }
+  .light .talk { color: #222; }
+  .list {
+    margin: .36in 0 0;
+    display: grid;
+    gap: .18in;
+    max-width: 12in;
+  }
+  .item {
+    display: flex;
+    gap: .24in;
+    align-items: flex-start;
+    font-size: 36px;
+    line-height: 1.14;
+    letter-spacing: -.035em;
+  }
+  .num {
+    width: .55in;
+    height: .55in;
+    border-radius: 999px;
+    background: var(--blue);
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    font-size: 24px;
+    font-weight: 800;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .25in;
+    margin-top: .42in;
+  }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: .24in;
+    padding: .28in;
+    min-height: 2.1in;
+    background: rgba(255,255,255,.045);
+  }
+  .light .card { background: white; border-color: #d8d8d8; }
+  .card strong {
+    display: block;
+    font-size: 30px;
+    line-height: 1.05;
+    letter-spacing: -.04em;
+    margin-bottom: .16in;
+  }
+  .card span {
+    display: block;
+    color: #d2d2d2;
+    font-size: 23px;
+    line-height: 1.18;
+  }
+  .light .card span { color: #555; }
+  .footer {
+    position: absolute;
+    bottom: .36in;
+    left: .82in;
+    right: .82in;
+    display: flex;
+    justify-content: space-between;
+    color: #c4c4c4;
+    font-size: 16px;
+    letter-spacing: .02em;
+  }
+  .orb {
+    position: absolute;
+    right: -1.6in;
+    bottom: -1.7in;
+    width: 5.8in;
+    height: 5.8in;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(77,163,255,.65), rgba(77,163,255,.12) 42%, transparent 70%);
+    filter: blur(1px);
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .32in;
+    margin-top: .42in;
+  }
+  .yes, .no {
+    padding: .32in;
+    border-radius: .24in;
+    min-height: 2.3in;
+  }
+  .yes { background: rgba(126,231,135,.12); border: 1px solid rgba(126,231,135,.35); }
+  .no { background: rgba(255,209,102,.10); border: 1px solid rgba(255,209,102,.32); }
+  .yes h3, .no h3 { margin: 0 0 .18in; font-size: 28px; letter-spacing: -.03em; }
+  .yes p, .no p { margin: 0; color: #f0f0f0; font-size: 31px; line-height: 1.16; letter-spacing: -.025em; }
+  .script {
+    font-size: 39px;
+    line-height: 1.18;
+    letter-spacing: -.04em;
+    max-width: 12.6in;
+    padding: .44in;
+    border-radius: .3in;
+    background: rgba(255,255,255,.06);
+    border: 1px solid var(--line);
+  }
+  @media print {
+    body { background: #000; }
+    .slide { margin: 0; box-shadow: none; }
+  }
+  @media screen and (max-width: 900px) {
+    .slide { width: 100vw; height: 56.25vw; padding: 5vw; margin-bottom: 12px; }
+    .kicker { top: 4vw; left: 5vw; font-size: 10px; }
+    h1 { font-size: 9vw; }
+    h2 { font-size: 7.5vw; }
+    .big { font-size: 10vw; }
+    .giant { font-size: 12vw; }
+    .note, .talk { font-size: 3.1vw; }
+    .cards { gap: 1.5vw; }
+    .card { padding: 2vw; min-height: auto; }
+    .card strong { font-size: 2.6vw; }
+    .card span { font-size: 2vw; }
+    .item { font-size: 3vw; }
+    .footer { bottom: 2.4vw; left: 5vw; right: 5vw; font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+  <section class="slide">
+    <div class="orb"></div>
+    <div class="kicker">Mario Call · May 2026</div>
+    <h1 class="big">AI Executive Operating System</h1>
+    <p class="note">High-level architecture review + implementation point of view</p>
+    <div class="footer"><span>Jason Galoob</span><span>01</span></div>
+  </section>
+
+  <section class="slide light">
+    <div class="kicker">Opening position</div>
+    <h2 class="giant">The vision is right.</h2>
+    <p class="note">This should not be a chatbot project. It should be a long-term operating layer for executive clarity, continuity, and cognitive protection.</p>
+    <div class="footer"><span>Start with alignment.</span><span>02</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">The expert caution</div>
+    <h2 class="big">Do not build the whole cathedral first.</h2>
+    <div class="talk">Architect the full system. Implement the first useful layer.</div>
+    <div class="footer"><span>Scope sequencing is the difference between leverage and chaos.</span><span>03</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Core recommendation</div>
+    <h2>Design for the full life/business OS.</h2>
+    <h2 class="accent" style="margin-top:.25in;">Launch with the executive control layer.</h2>
+    <div class="footer"><span>Full architecture. Narrow MVP.</span><span>04</span></div>
+  </section>
+
+  <section class="slide light">
+    <div class="kicker">The real product</div>
+    <h2 class="big">Memory is the product.</h2>
+    <p class="note">Agents can change. Models can change. Tools can change. The durable asset is the memory and orchestration layer.</p>
+    <div class="footer"><span>Do not over-focus on LangGraph, Pinecone, Supabase, or n8n too early.</span><span>05</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">First MVP</div>
+    <h2>Executive Control Tower</h2>
+    <div class="cards">
+      <div class="card"><strong>Daily briefing</strong><span>What matters today, what changed, and what needs attention.</span></div>
+      <div class="card"><strong>Follow-up detection</strong><span>Commitments, open loops, unanswered items, and dropped balls.</span></div>
+      <div class="card"><strong>Decision memory</strong><span>What was decided, why it mattered, and what should happen next.</span></div>
+    </div>
+    <div class="footer"><span>The first win: less cognitive load every day.</span><span>06</span></div>
+  </section>
+
+  <section class="slide light">
+    <div class="kicker">What should come later</div>
+    <h2>Personal, health, and emotional layers are real.</h2>
+    <p class="note">But they should plug into a trusted foundation after the executive layer works.</p>
+    <div class="two">
+      <div class="yes"><h3>Build early</h3><p>Privacy model, memory domains, audit map, future architecture.</p></div>
+      <div class="no"><h3>Defer implementation</h3><p>Wearables, supplements, relational analysis, emotional journaling.</p></div>
+    </div>
+    <div class="footer"><span>Architect now. Activate later.</span><span>07</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Principles</div>
+    <h2>Simple outside. Sophisticated inside.</h2>
+    <div class="list">
+      <div class="item"><span class="num">1</span><span>Unified orchestration, not isolated agents.</span></div>
+      <div class="item"><span class="num">2</span><span>Separated memory domains for business, personal, health, and emotional context.</span></div>
+      <div class="item"><span class="num">3</span><span>Human override for anything sensitive.</span></div>
+      <div class="item"><span class="num">4</span><span>The system filters noise. It does not create another inbox.</span></div>
+    </div>
+    <div class="footer"><span>If the UX is complicated, the architecture failed.</span><span>08</span></div>
+  </section>
+
+  <section class="slide light">
+    <div class="kicker">Phase zero</div>
+    <h2>Audit before build.</h2>
+    <p class="note">The audit should produce an operating map, not a generic report.</p>
+    <div class="cards">
+      <div class="card"><strong>Workflow map</strong><span>Decisions, routines, bottlenecks, and recurring stress points.</span></div>
+      <div class="card"><strong>Memory map</strong><span>What to remember, where it belongs, and who can access it.</span></div>
+      <div class="card"><strong>MVP roadmap</strong><span>The first high-leverage layer with clear implementation sequence.</span></div>
+    </div>
+    <div class="footer"><span>Technology stack comes after operating clarity.</span><span>09</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Success metric</div>
+    <h2 class="big">Does it reduce cognitive load?</h2>
+    <p class="note">The first version should preserve context, surface what matters, and prevent important things from slipping through the cracks.</p>
+    <div class="footer"><span>This is the practical test.</span><span>10</span></div>
+  </section>
+
+  <section class="slide light">
+    <div class="kicker">Suggested words</div>
+    <div class="script">“Mario, I would separate the architecture from the implementation sequence. We can design the full executive operating system, but we should implement it in narrow, trust-building layers.”</div>
+    <div class="footer"><span>Use this as your bridge from vision to plan.</span><span>11</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">Close</div>
+    <h2>Decision for today:</h2>
+    <h2 class="accent" style="margin-top:.22in;">What is the first painful workflow this system must solve?</h2>
+    <p class="note">Daily overload? Email/calendar? Follow-up? Decision tracking? Business operations? Personal life?</p>
+    <div class="footer"><span>Get the first wedge.</span><span>12</span></div>
+  </section>
+</div>
+</body>
+</html>
